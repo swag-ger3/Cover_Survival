@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cover_Survival</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="menu" class="screen">
+        <h1>COVER_SURVIVAL</h1>
+        <p>Survis aux hordes de zombies.</p>
+        <button id="startButton">JOUER</button>
+    </div>
+
+    <div id="gameScreen" class="hidden">
+        <div id="hud">
+            <span>Vie : <span id="health">100</span></span>
+            <span>Score : <span id="score">0</span></span>
+            <span>Vague : <span id="wave">1</span></span>
+        </div>
+
+        <canvas id="gameCanvas"></canvas>
+    </div>
+
+    <div id="gameOver" class="screen hidden">
+        <h1>GAME OVER</h1>
+        <p>Score final : <span id="finalScore">0</span></p>
+        <button id="restartButton">REJOUER</button>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
