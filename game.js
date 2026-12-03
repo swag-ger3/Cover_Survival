@@ -97,6 +97,7 @@ function spawnZombie() {
         radius: 15,
         speed: 45 + wave * 4,
         health: 2,
+        walkTime: Math.random() * Math.PI * 2,
         damageTimer: 0
     });
 }
@@ -164,6 +165,8 @@ function update(dt) {
 
     // Déplacement des zombies
     for (const zombie of zombies) {
+        zombie.walkTime += dt * 8;
+        
         const angle = Math.atan2(
             player.y - zombie.y,
             player.x - zombie.x
@@ -285,25 +288,59 @@ function draw() {
     ctx.restore();
 
     // Zombies
-    for (const zombie of zombies) {
-        ctx.fillStyle = "#76a84b";
+    // Zombies améliorés
+for (const zombie of zombies) {
 
-        ctx.beginPath();
-        ctx.arc(
-            zombie.x,
-            zombie.y,
-            zombie.radius,
-            0,
-            Math.PI * 2
-        );
+    ctx.save();
+    ctx.translate(zombie.x, zombie.y);
 
-        ctx.fill();
+    // Ombre
+    ctx.fillStyle = "#111";
+    ctx.beginPath();
+    ctx.ellipse(2, 8, 15, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
 
-        // Yeux
-        ctx.fillStyle = "#222";
-        ctx.fillRect(zombie.x - 6, zombie.y - 4, 4, 4);
-        ctx.fillRect(zombie.x + 3, zombie.y - 4, 4, 4);
-    }
+    // Bras
+    ctx.strokeStyle = "#547d37";
+    ctx.lineWidth = 6;
+    ctx.lineCap = "round";
+
+    ctx.beginPath();
+    ctx.moveTo(-7, -2);
+    ctx.lineTo(-17, 5);
+    ctx.moveTo(7, -2);
+    ctx.lineTo(17, 5);
+    ctx.stroke();
+
+    // Corps
+    ctx.fillStyle = "#526c42";
+    ctx.beginPath();
+    ctx.ellipse(0, 2, 10, 14, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Tête
+    ctx.fillStyle = "#91a85b";
+    ctx.beginPath();
+    ctx.arc(0, -12, 9, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Yeux
+    ctx.fillStyle = "#d92727";
+    ctx.beginPath();
+    ctx.arc(-3, -14, 2, 0, Math.PI * 2);
+    ctx.arc(3, -14, 2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Bouche
+    ctx.strokeStyle = "#29251d";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(-4, -7);
+    ctx.lineTo(4, -7);
+    ctx.stroke();
+
+    ctx.restore();
+}
 
     // Balles
     ctx.fillStyle = "#ffe66d";
